@@ -8,7 +8,7 @@ class AuctionSocketService {
 
   IO.Socket? socket;
 
-  final String serverUrl = 'http://localhost:3000';
+  final String serverUrl = 'https://ipl-auction-backend-pk30.onrender.com';
 
   void initSocket({
     required Function(Map<String, dynamic>) onRoomUpdated,

@@ -15,7 +15,7 @@ class TeamDetailScreen extends StatefulWidget {
 }
 
 class _TeamDetailScreenState extends State<TeamDetailScreen> with SingleTickerProviderStateMixin {
-  final String baseUrl = 'http://localhost:3000/api/ipl/teams-2027';
+  final String baseUrl = 'https://ipl-auction-backend-pk30.onrender.com/api/ipl/teams-2027';
   Map<String, dynamic>? teamData;
   bool isLoading = true;
   late TabController _tabController;

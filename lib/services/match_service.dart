@@ -6,7 +6,7 @@ import '../models/match_model.dart';
 
 class MatchService {
   Future<List<MatchModel>> fetchMatches(String token) async {
-    final url = Uri.parse('${AppConstants.baseUrl}/matches');
+    final url = Uri.parse('${AppConstants.baseUrl}/api/matches');
     debugPrint('🌐 [GET MATCHES] URL: $url');
 
     final response = await http.get(
@@ -29,7 +29,7 @@ class MatchService {
   }
 
   Future<void> createMatch(String token, String name, String status) async {
-    final url = Uri.parse('${AppConstants.baseUrl}/matches');
+    final url = Uri.parse('${AppConstants.baseUrl}/api/matches');
     debugPrint('🌐 [POST MATCH] URL: $url');
     debugPrint('📦 [PAYLOAD]: name: $name, status: $status');
 
@@ -53,7 +53,7 @@ class MatchService {
 
   Future<void> deleteMatch(String token, int id) async {
     final response = await http.delete(
-      Uri.parse('${AppConstants.baseUrl}/matches/$id'),
+      Uri.parse('${AppConstants.baseUrl}/api/matches/$id'),
       headers: {'Authorization': 'Bearer $token'},
     );
 

@@ -15,7 +15,7 @@ class ExploreTeamsScreen extends StatefulWidget {
 
 class _ExploreTeamsScreenState extends State<ExploreTeamsScreen> {
   // ⚠️ Use your laptop Wi-Fi IP or 10.0.2.2 for emulator
-  final String apiUrl = 'http://localhost:3000/api/ipl/teams-2027';
+  final String apiUrl = 'https://ipl-auction-backend-pk30.onrender.com/api/ipl/teams-2027';
   List<dynamic> teams = [];
   bool isLoading = true;
 

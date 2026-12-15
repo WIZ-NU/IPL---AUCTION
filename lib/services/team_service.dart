@@ -6,7 +6,7 @@ import 'package:tournament/models/team_model.dart';
 
 class TeamService {
   Future<List<TeamModel>> fetchTeams() async {
-    final response = await http.get(Uri.parse('${AppConstants.baseUrl}/ipl/teams-2027'));
+    final response = await http.get(Uri.parse('${AppConstants.baseUrl}/api/ipl/teams-2027'));
     if (response.statusCode == 200) {
       final List list = jsonDecode(response.body)['data'];
       return list.map((e) => TeamModel.fromJson(e)).toList();
@@ -16,7 +16,7 @@ class TeamService {
   }
 
   Future<TeamModel> fetchTeamDetails(dynamic id) async {
-    final response = await http.get(Uri.parse('${AppConstants.baseUrl}/ipl/teams-2027/$id'));
+    final response = await http.get(Uri.parse('${AppConstants.baseUrl}/api/ipl/teams-2027/$id'));
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body)['data'];
       return TeamModel.fromJson(data);
@@ -26,6 +26,6 @@ class TeamService {
   }
 
   Future<void> triggerSync() async {
-    await http.post(Uri.parse('${AppConstants.baseUrl}/ipl/seed-2027'));
+    await http.post(Uri.parse('${AppConstants.baseUrl}/api/ipl/seed-2027'));
   }
 }

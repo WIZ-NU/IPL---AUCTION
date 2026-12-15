@@ -5,7 +5,7 @@ import '../core/constants.dart';
 
 class AuthService {
   Future<Map<String, dynamic>> signup(String name, String email, String password) async {
-    final url = Uri.parse('${AppConstants.baseUrl}/api//auth/signup');
+    final url = Uri.parse('${AppConstants.baseUrl}/api/auth/signup');
     debugPrint('🌐 [HTTP POST] Request to: $url');
 
     try {
